@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The root 1 occurs with multiplicity two. Polynomial remainders modulo its square retain linear information in X − 1.",
+      "clause": "polynomial-divisor",
+      "conclusion": "The row is normalized as q(x) = (x − 1)². This selects the polynomial-form tree whose generation sizes occur in the recurrence.",
+      "definitions": "Polynomial.X is the indeterminate. The Lean expression X ^ 2 - 2 * X + 1 is the integer polynomial on the selected row.",
+      "dependencies": "The divisor uses Mathlib integer polynomials and the ordinary polynomial operations, with no arithmetic assumptions supplied by the caller.",
+      "hypotheses": "The coefficient of X squared is one, which gives the monic divisor required by the source construction and the chosen remainder operations.",
+      "nonvacuity": "The selected monic quadratic is a concrete polynomial in ℤ[X], with leading coefficient one and constant coefficient one.",
+      "quantifiers": "The table fixes a single divisor. There is no binder ranging over quadratic polynomials in this target.",
+      "scope_and_credit": "The specific divisor and the recurrence row are due to Ballot, Kimberling and Moses. The paper defines the general polynomial form in §1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At depth zero the cumulative set is the singleton zero. Multiplying zero by X yields an already present label.",
+      "clause": "root-and-child-operations",
+      "conclusion": "The successor union keeps old labels and includes both child images, implementing all paths from the source root of length at most the given depth.",
+      "definitions": "The maps compute the monic remainders of p + 1 and X * p. Reducing after each step preserves the residue of the original polynomial path.",
+      "dependencies": "This clause uses the fixed divisor, Mathlib monic polynomial remainder and the finite-set union and image operations.",
+      "hypotheses": "The initial label is zero in Polynomial ℤ. Both steps use the same fixed monic divisor with integer coefficients.",
+      "nonvacuity": "The root is present before any transition. The addition edge produces the label 1 because its degree is below the divisor degree.",
+      "quantifiers": "Both child maps apply to each current polynomial label. Their images occur at each successor step in the cumulative finite set.",
+      "scope_and_credit": "The operations come from the authors’ construction of T* and its polynomial form. This review concerns generation labels and their counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Generation zero is {0}. At n = 0 the successor difference removes the root again and retains the new label 1.",
+      "clause": "first-occurrence-generations",
+      "conclusion": "Within a depth the chosen representative among duplicates leaves the distinct labels and their cardinality the same. Earlier occurrences are removed by the set difference.",
+      "definitions": "The cumulative finite set stores each reachable remainder once. The finite-set difference retains exactly the labels whose minimum depth is n + 1.",
+      "dependencies": "The recursion uses both child images and finite-set operations. Substitution modulo q is compatible with both addition by one and multiplication by X.",
+      "hypotheses": "The paths use the two remainder maps on the fixed quotient labels. A repeated label has identical future child labels in every occurrence.",
+      "nonvacuity": "The finite cumulative recursion starts from a singleton. The source’s first generation contains the reachable addition label 1.",
+      "quantifiers": "The recursion runs on all natural depths, with a zero clause and a successor clause for every n.",
+      "scope_and_credit": "The authors’ duplicate deletion defines first appearances for the selected polynomial-form tree. The claim needs the label sets by depth.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zeroth generation is a singleton, so its cardinality is one and it can enter the recurrence at n = 3.",
+      "clause": "generation-cardinality",
+      "conclusion": "The natural count is the paper’s G_n. Its image in ℤ is used when the later recurrence multiplies and subtracts counts.",
+      "definitions": "The cardinality of the finite set bkmDoubleRootGeneration n counts distinct first-occurrence labels.",
+      "dependencies": "The only input to the cardinality is bkmDoubleRootGeneration n. Integer coercions arise in the recurrence clause.",
+      "hypotheses": "The generation comes from the zero-root tree for the selected divisor and uses finite sets after duplicate deletion.",
+      "nonvacuity": "Every generation is finite because it is included in a finite recursion using two child maps. The root already illustrates a nonempty generation.",
+      "quantifiers": "The cardinality is defined for every natural depth, independently of the later threshold for the recurrence.",
+      "scope_and_credit": "The paper denotes these cardinalities by G_n in §1. Table 5 records the values for each selected divisor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The earliest permitted recurrence index is three and can use G_0. The existential threshold may begin at any later index.",
+      "clause": "eventual-recurrence",
+      "conclusion": "Table 5 gives the successive lag coefficients 3, −3 and 1. Lean states that the current count equals this integer linear combination on the entire tail.",
+      "definitions": "The four terms are the cardinalities at indices n, n − 1, n − 2 and n − 3. Each natural count is coerced to ℤ before recurrence arithmetic.",
+      "dependencies": "This proposition depends on the fixed generation-count definitions and integer arithmetic. The paper’s finite verification is supporting context.",
+      "hypotheses": "The lower bounds on N and n guarantee all three predecessor indices agree with ordinary nonnegative subtraction.",
+      "nonvacuity": "Every natural threshold has tail indices, including N itself. The universal equality therefore applies to an infinite tail.",
+      "quantifiers": "The proposition first chooses a natural threshold N with 3 ≤ N, then asserts the same equality for every natural n with N ≤ n.",
+      "scope_and_credit": "The 2017 paper gives the eventual conjecture for this row. The later fixed TrureTuring result proves it with threshold three.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "785a3aa869348838bad13f027cc71901c6cbfc888cef5679a52225867ab9da0d",
+  "repository": "lean4human/L4H-20261210-051108-1AD1-BallotKimberlingMosesDoubleRootPolynomialTree",
+  "reviewer_operation": "site-review-o4Il-YMZ9z7SL6cg4AUld3OEQwQ8ONCfBG8pBTT5Xxc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and target account for the full selected claim. The introductory definitions give the two operations from zero, polynomial reduction and duplicate deletion by depth. The exact Table 5 polynomial and all three signed coefficients are present. The natural threshold and universal tail capture the paper’s unspecified finite prefix, with a lower bound sufficient to interpret all three lags. The bilingual publication text retains the definitions and the integer recurrence with the same quantifiers.",
+  "source_digest": "9445b8b7cba8788e8f5b09f2faa13e0ba1e83b900ff7e5d22dfad4a07cb346bc",
+  "target_id": "proposition"
+}

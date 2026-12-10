@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix $q(x)=x^2-2x+1$.",
+      "id": "polynomial-divisor",
+      "lean_fragment": "noncomputable def bkmDoubleRootDivisor : Polynomial ℤ :=\n  X ^ 2 - 2 * X + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Start at the zero polynomial in $\\mathbb Z[x]$. At each step replace the current label $p$ by the remainder of either $p+1$ or $xp$ on division by the monic polynomial $q$.",
+      "id": "root-and-child-operations",
+      "lean_fragment": "noncomputable def bkmDoubleRootAddChild\n    (p : Polynomial ℤ) : Polynomial ℤ :=\n  (p + 1) %ₘ bkmDoubleRootDivisor\n\nnoncomputable def bkmDoubleRootMulChild\n    (p : Polynomial ℤ) : Polynomial ℤ :=\n  (X * p) %ₘ bkmDoubleRootDivisor\n\n/-- Distinct labels reachable from zero in at most the given number of steps. -/\nnoncomputable def bkmDoubleRootSeen : ℕ → Finset (Polynomial ℤ)\n  | 0 => {0}\n  | n + 1 => bkmDoubleRootSeen n ∪ (bkmDoubleRootSeen n).image bkmDoubleRootAddChild ∪ (bkmDoubleRootSeen n).image bkmDoubleRootMulChild",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S_n$ be the set of distinct labels reachable in at most $n$ steps. The zeroth generation is $g(0)=\\{0\\}$, and $g(n+1)=S_{n+1}\\setminus S_n$ for each $n\\in\\mathbb N$.",
+      "id": "first-occurrence-generations",
+      "lean_fragment": "/-- Distinct labels reachable from zero in at most the given number of steps. -/\nnoncomputable def bkmDoubleRootSeen : ℕ → Finset (Polynomial ℤ)\n  | 0 => {0}\n  | n + 1 => bkmDoubleRootSeen n ∪ (bkmDoubleRootSeen n).image bkmDoubleRootAddChild ∪ (bkmDoubleRootSeen n).image bkmDoubleRootMulChild\n\n/-- Labels that first occur at the given depth. -/\nnoncomputable def bkmDoubleRootGeneration : ℕ → Finset (Polynomial ℤ)\n  | 0 => {0}\n  | n + 1 => bkmDoubleRootSeen (n + 1) \\ bkmDoubleRootSeen n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $G_n=|g(n)|$.",
+      "id": "generation-cardinality",
+      "lean_fragment": "noncomputable def bkmDoubleRootCount (n : ℕ) : ℕ :=\n  (bkmDoubleRootGeneration n).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The generation sizes of the polynomial-form tree $T((x-1)^2)$ eventually obey the recurrence in Table 5. More precisely, there exists a natural number $N\\ge 3$ such that for every natural number $n\\ge N$,\n\n$$G_n=3G_{n-1}-3G_{n-2}+G_{n-3}.$$\n\nThe recurrence arithmetic is over $\\mathbb Z$.",
+      "id": "eventual-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ N : ℕ, 3 ≤ N ∧ ∀ n : ℕ, N ≤ n →\n    (bkmDoubleRootCount n : ℤ) =\n      3 * (bkmDoubleRootCount (n - 1) : ℤ) - 3 * (bkmDoubleRootCount (n - 2) : ℤ) +\n        (bkmDoubleRootCount (n - 3) : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8c0061fb2c8908eef3da6dd311d13db06f17a879",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes the literal integer polynomial remainders, the first appearance of each distinct label, and the equality of generation counts at all indices beyond an existential threshold.",
+      "credit": "Christian Ballot, Clark Kimberling and Peter J. C. Moses reported the conjectural recurrence in §5, Table 5, in the December 2017 issue of The Fibonacci Quarterly. The fixed TrureTuring declaration result supplies the subsequent formal proof.",
+      "motivation": "The conjecture asks when generation sizes in a polynomial tree reduced modulo a double-root divisor satisfy a fixed linear recurrence. Its coefficients express the eventual vanishing of the third finite difference.",
+      "statement": "The generation sizes of the polynomial-form tree $T((x-1)^2)$ eventually obey the recurrence in Table 5. More precisely, there exists a natural number $N\\ge 3$ such that for every natural number $n\\ge N$,\n\n$$G_n=3G_{n-1}-3G_{n-2}+G_{n-3}.$$\n\nThe recurrence arithmetic is over $\\mathbb Z$.",
+      "title": "Ballot–Kimberling–Moses conjecture for the double-root polynomial tree (Table 5)"
+    },
+    "zh": {
+      "contribution": "Lean 目标直接刻画整数多项式的首一余式、不同标号的首次出现及各代基数，并用存在起始指标后对所有自然数下标成立的等式表达最终递推。",
+      "credit": "Christian Ballot、Clark Kimberling 与 Peter J. C. Moses 在 2017 年 12 月刊载的论文第 5 节表 5 报告该递推猜想。后续形式化证明由 TrureTuring 的固定声明 result 给出。",
+      "motivation": "题目询问按双重根多项式取余的多项式树，其各代标号数是否最终满足一条固定的线性递推。该递推等价于序列的三阶有限差分最终为零。",
+      "statement": "多项式形式的树 $T((x-1)^2)$ 的各代大小最终满足表 5 的递推式。具体而言，存在自然数 $N\\ge 3$，使得对所有自然数 $n\\ge N$，\n\n$$G_n=3G_{n-1}-3G_{n-2}+G_{n-3}.$$\n\n递推式在 $\\mathbb Z$ 中计算。",
+      "title": "Ballot、Kimberling 与 Moses 的双重根多项式树递推猜想（表 5）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-051108-1AD1-BallotKimberlingMosesDoubleRootPolynomialTree",
+  "review_scope": {
+    "boundary_cases": "The root is generation zero, with count one. For any permitted n, the three predecessor indices are defined by ordinary nonnegative subtraction.",
+    "correspondence": {
+      "conclusion": "There exists a natural threshold at least three such that each index from that threshold satisfies the displayed signed recurrence over ℤ.",
+      "correspondence": "Successive sets of reachable remainders supply the same distinct labels by minimum depth. Their cardinalities match the paper’s sequence, and the signed coefficients match the selected row.",
+      "definitions": "Section 1 supplies the zero root, the two transitions, reduction modulo the fixed polynomial, duplicate deletion and generation cardinalities.",
+      "hypotheses": "The fixed divisor is the monic integer polynomial with a double root at 1. Generations are indexed by natural numbers and the recurrence threshold is at least three.",
+      "reviewer": "site-review-o4Il-YMZ9z7SL6cg4AUld3OEQwQ8ONCfBG8pBTT5Xxc",
+      "scope": "The audited proposition is the eventual recurrence for the one polynomial-form double-root row of Table 5. The other rows and parameterized conjectures have their own source coordinates.",
+      "source_statement": "Section 5 on printed p. 23 (PDF p. 9) describes the eventual recurrence convention and lists coefficients 3, −3, 1 for the sixth data row of Table 5."
+    },
+    "dependencies": "The frozen target imports Mathlib for integer polynomials, monic remainder, finite sets and arithmetic. The external proof citation uses the separately pinned TrureTuring declaration.",
+    "domains": "Tree labels are integer polynomials represented by monic remainders. Depth and cardinality are natural numbers. The recurrence compares integer images of the natural counts.",
+    "nonvacuity": "The fixed divisor and zero root define actual finite generations. For each natural N, the natural indices n ≥ N form an infinite tail.",
+    "preparer": "site-publication-8c0061fb2c8908eef3da6dd311d13db06f17a879",
+    "reviewer": "site-review-o4Il-YMZ9z7SL6cg4AUld3OEQwQ8ONCfBG8pBTT5Xxc",
+    "source_sha256": "9445b8b7cba8788e8f5b09f2faa13e0ba1e83b900ff7e5d22dfad4a07cb346bc",
+    "target_digest": "8749e46a2bd37a34a8bd7f839796e5c369ab430a9ed9e088f0ed89514c1f5ca7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Christian Ballot",
+      "Clark Kimberling",
+      "Peter J. C. Moses"
+    ],
+    "locator": "§5, printed p. 23 (PDF p. 9), opening paragraph on eventual recurrences and the Table 5 row for $q(x)=x^2-2x+1$, with coefficients $(3,-3,1)$. The polynomial construction is defined in §1, printed pp. 15 and 17 (PDF pp. 1 and 3).",
+    "path": "README.md",
+    "prior_credit": "Ballot, Kimberling and Moses report the recurrence as a conjectural pattern supported by finite computation. The fixed TrureTuring Lean result proves the same recurrence at every index from 3 onward.",
+    "revision": "8c0061fb2c8908eef3da6dd311d13db06f17a879",
+    "sha256": "9445b8b7cba8788e8f5b09f2faa13e0ba1e83b900ff7e5d22dfad4a07cb346bc"
+  },
+  "source_digest": "9445b8b7cba8788e8f5b09f2faa13e0ba1e83b900ff7e5d22dfad4a07cb346bc",
+  "sources": {
+    "README.md": {
+      "sha256": "9445b8b7cba8788e8f5b09f2faa13e0ba1e83b900ff7e5d22dfad4a07cb346bc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\n\n/-- The monic divisor in the double-root row of Table 5. -/\nnoncomputable def bkmDoubleRootDivisor : Polynomial ℤ :=\n  X ^ 2 - 2 * X + 1\n\nnoncomputable def bkmDoubleRootAddChild\n    (p : Polynomial ℤ) : Polynomial ℤ :=\n  (p + 1) %ₘ bkmDoubleRootDivisor\n\nnoncomputable def bkmDoubleRootMulChild\n    (p : Polynomial ℤ) : Polynomial ℤ :=\n  (X * p) %ₘ bkmDoubleRootDivisor\n\n/-- Distinct labels reachable from zero in at most the given number of steps. -/\nnoncomputable def bkmDoubleRootSeen : ℕ → Finset (Polynomial ℤ)\n  | 0 => {0}\n  | n + 1 => bkmDoubleRootSeen n ∪ (bkmDoubleRootSeen n).image bkmDoubleRootAddChild ∪ (bkmDoubleRootSeen n).image bkmDoubleRootMulChild\n\n/-- Labels that first occur at the given depth. -/\nnoncomputable def bkmDoubleRootGeneration : ℕ → Finset (Polynomial ℤ)\n  | 0 => {0}\n  | n + 1 => bkmDoubleRootSeen (n + 1) \\ bkmDoubleRootSeen n\n\nnoncomputable def bkmDoubleRootCount (n : ℕ) : ℕ :=\n  (bkmDoubleRootGeneration n).card\n\n/-- Ballot, Kimberling and Moses, Table 5, printed p. 23. -/\ndef wishpool_target_prop : Prop :=\n  ∃ N : ℕ, 3 ≤ N ∧ ∀ n : ℕ, N ≤ n →\n    (bkmDoubleRootCount n : ℤ) =\n      3 * (bkmDoubleRootCount (n - 1) : ℤ) - 3 * (bkmDoubleRootCount (n - 2) : ℤ) +\n        (bkmDoubleRootCount (n - 3) : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "8749e46a2bd37a34a8bd7f839796e5c369ab430a9ed9e088f0ed89514c1f5ca7"
+  },
+  "target_id": "proposition"
+}
