@@ -24,6 +24,30 @@
           "value": "这条递推描述了多项式树按双重根多项式取余时各代大小的关系。递推系数表明 $G_n$ 的三阶有限差分最终为零。"
         }
       },
+      "review": {
+        "boundary_cases": "The root is generation zero, with count one. For any permitted n, the three predecessor indices are defined by ordinary nonnegative subtraction.",
+        "correspondence": {
+          "conclusion": "There exists a natural threshold at least three such that each index from that threshold satisfies the displayed signed recurrence over ℤ.",
+          "correspondence": "Successive sets of reachable remainders supply the same distinct labels by minimum depth. Their cardinalities match the paper’s sequence, and the signed coefficients match the selected row.",
+          "definitions": "Section 1 supplies the zero root, the two transitions, reduction modulo the fixed polynomial, duplicate deletion and generation cardinalities.",
+          "hypotheses": "The fixed divisor is the monic integer polynomial with a double root at 1. Generations are indexed by natural numbers and the recurrence threshold is at least three.",
+          "reviewer": "site-review-o4Il-YMZ9z7SL6cg4AUld3OEQwQ8ONCfBG8pBTT5Xxc",
+          "scope": "The audited proposition is the eventual recurrence for the one polynomial-form double-root row of Table 5. The other rows and parameterized conjectures have their own source coordinates.",
+          "source_statement": "Section 5 on printed p. 23 (PDF p. 9) describes the eventual recurrence convention and lists coefficients 3, −3, 1 for the sixth data row of Table 5."
+        },
+        "dependencies": "The frozen target imports Mathlib for integer polynomials, monic remainder, finite sets and arithmetic. The external proof citation uses the separately pinned TrureTuring declaration.",
+        "domains": "Tree labels are integer polynomials represented by monic remainders. Depth and cardinality are natural numbers. The recurrence compares integer images of the natural counts.",
+        "evidence": {
+          "audit_sha256": "cd6347e4fb46dfefc8974a1ba26696505dfe5de6a4a4bc61e6b2786a768a1847",
+          "owner_pull_request": 1,
+          "proposal_sha256": "785a3aa869348838bad13f027cc71901c6cbfc888cef5679a52225867ab9da0d"
+        },
+        "nonvacuity": "The fixed divisor and zero root define actual finite generations. For each natural N, the natural indices n ≥ N form an infinite tail.",
+        "preparer": "site-publication-8c0061fb2c8908eef3da6dd311d13db06f17a879",
+        "reviewer": "site-review-o4Il-YMZ9z7SL6cg4AUld3OEQwQ8ONCfBG8pBTT5Xxc",
+        "source_sha256": "9445b8b7cba8788e8f5b09f2faa13e0ba1e83b900ff7e5d22dfad4a07cb346bc",
+        "target_digest": "8749e46a2bd37a34a8bd7f839796e5c369ab430a9ed9e088f0ed89514c1f5ca7"
+      },
       "source": {
         "authors": [
           "Christian Ballot",
@@ -36,7 +60,7 @@
         "revision": "8c0061fb2c8908eef3da6dd311d13db06f17a879",
         "sha256": "9445b8b7cba8788e8f5b09f2faa13e0ba1e83b900ff7e5d22dfad4a07cb346bc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8749e46a2bd37a34a8bd7f839796e5c369ab430a9ed9e088f0ed89514c1f5ca7"
     }
   }
