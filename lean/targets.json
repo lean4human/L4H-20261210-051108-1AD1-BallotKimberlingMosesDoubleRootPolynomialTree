@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-051108-1AD1-BallotKimberlingMosesDoubleRootPolynomialTree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "The generation sizes of the polynomial-form tree $T((x-1)^2)$ eventually obey the recurrence in Table 5. More precisely, there exists a natural number $N\\ge 3$ such that for every natural number $n\\ge N$,\n\n$$G_n=3G_{n-1}-3G_{n-2}+G_{n-3}.$$\n\nThe recurrence arithmetic is over $\\mathbb Z$.",
+          "title": "Ballot–Kimberling–Moses conjecture for the double-root polynomial tree (Table 5)",
+          "value": "The recurrence describes how generation sizes grow when labels are reduced modulo a polynomial with a repeated root. Its coefficients express that the third finite difference of $G_n$ eventually vanishes."
+        },
+        "zh": {
+          "statement": "多项式形式的树 $T((x-1)^2)$ 的各代大小最终满足表 5 的递推式。具体而言，存在自然数 $N\\ge 3$，使得对所有自然数 $n\\ge N$，\n\n$$G_n=3G_{n-1}-3G_{n-2}+G_{n-3}.$$\n\n递推式在 $\\mathbb Z$ 中计算。",
+          "title": "Ballot、Kimberling 与 Moses 的双重根多项式树递推猜想（表 5）",
+          "value": "这条递推描述了多项式树按双重根多项式取余时各代大小的关系。递推系数表明 $G_n$ 的三阶有限差分最终为零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Christian Ballot",
+          "Clark Kimberling",
+          "Peter J. C. Moses"
+        ],
+        "locator": "§5, printed p. 23 (PDF p. 9), opening paragraph on eventual recurrences and the Table 5 row for $q(x)=x^2-2x+1$, with coefficients $(3,-3,1)$. The polynomial construction is defined in §1, printed pp. 15 and 17 (PDF pp. 1 and 3).",
+        "path": "README.md",
+        "prior_credit": "Ballot, Kimberling and Moses report the recurrence as a conjectural pattern supported by finite computation. The fixed TrureTuring Lean result proves the same recurrence at every index from 3 onward.",
+        "revision": "8c0061fb2c8908eef3da6dd311d13db06f17a879",
+        "sha256": "9445b8b7cba8788e8f5b09f2faa13e0ba1e83b900ff7e5d22dfad4a07cb346bc"
+      },
+      "state": "preparing",
+      "target_digest": "8749e46a2bd37a34a8bd7f839796e5c369ab430a9ed9e088f0ed89514c1f5ca7"
+    }
+  }
 }
